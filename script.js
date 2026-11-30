@@ -1,19 +1,21 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const revealTargets = document.querySelectorAll(
+    ".hero-copy, .hero-visual, .story-media, .story-content, .curriculum-card, .mood-copy, .mood-collage, .stat-box, .nomination-content"
+  );
 
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".navigation");
+  revealTargets.forEach((el) => el.classList.add("reveal"));
 
-// Mobile navigation toggle
-toggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
 
-  toggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-// Close navigation after clicking a link
-nav.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("open");
-
-    toggle.setAttribute("aria-expanded", "false");
-  });
+  revealTargets.forEach((el) => observer.observe(el));
 });
