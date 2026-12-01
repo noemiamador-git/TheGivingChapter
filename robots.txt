@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://noemiamador-git.github.io/TheGivingChapter/sitemap.xml
