@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
      1. Campaign Configuration
      ------------------------------------------------------------------------ */
   const CAMPAIGN_CONFIG = {
-    liveUrl: 'https://thebeautylibrary.co/thegivingchapter',
+    liveUrl: 'https://noemiamador-git.github.io/TheGivingChapter/',
     nominationFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSd7VlX6POgDmyRtLxlwVzLYF8PfAcGHtpQ_q79eINj1HEshtg/viewform?usp=header',
     goFundMeUrl: '', // Paste verified GoFundMe URL here when ready
     organizerEmail: 'hello@thebeautylibrary.co'
