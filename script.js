@@ -9,10 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const CAMPAIGN_CONFIG = {
     liveUrl: 'https://noemiamador-git.github.io/TheGivingChapter/',
     nominationFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf1wAwi1X_O9ckcmx0PnGohTJe2BMdwKEdSWVtlfBAkdRiOxw/viewform',
-    goFundMeUrl: '', // Paste verified GoFundMe URL here when ready
+    goFundMeUrl: 'https://www.gofundme.com/f/the-giving-chapter-invest-in-4-future-lash-artists?attribution_id=sl:3c48fccd-78b9-4c56-b608-15dbeac2d77b&ts=1796244956&utm_campaign=natman_today_preferred_share_modal_ios&utm_medium=customer&utm_source=copy_link&video_sharing=enabled',
     organizerEmail: 'info@thebeautylibrary.co'
   };
 
+  // Wire ALL nomination buttons/links to the Google Form
   if (CAMPAIGN_CONFIG.nominationFormUrl) {
     document.querySelectorAll('[data-track="nominate_click"]').forEach((link) => {
       link.href = CAMPAIGN_CONFIG.nominationFormUrl;
@@ -21,11 +22,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const goFundMeBtn = document.getElementById('gofundme-cta-btn');
-  if (goFundMeBtn && CAMPAIGN_CONFIG.goFundMeUrl) {
-    goFundMeBtn.href = CAMPAIGN_CONFIG.goFundMeUrl;
-    goFundMeBtn.target = '_blank';
-    goFundMeBtn.rel = 'noopener noreferrer';
+  // Wire ALL contribution buttons/links ("Support the Initiative" & "Make a Contribution") to GoFundMe
+  if (CAMPAIGN_CONFIG.goFundMeUrl) {
+    document.querySelectorAll('[data-track="contribute_click"]').forEach((link) => {
+      link.href = CAMPAIGN_CONFIG.goFundMeUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -489,7 +492,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       trackEvent('partner_submit');
 
-      // Open default email client addressed to info@thebeautylibrary.co
       window.location.href = `mailto:${CAMPAIGN_CONFIG.organizerEmail}?subject=${subject}&body=${body}`;
 
       partnerFeedback.hidden = false;
